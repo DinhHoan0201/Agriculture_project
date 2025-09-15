@@ -1,0 +1,66 @@
+﻿:root {
+    --bs-primary-rgb: 75,175,71;   
+    --bs-success-rgb: 197, 206, 56;  
+    --bs-warning-rgb: 238,192,68;   
+    --bs-danger-rgb: 255, 62, 29;    
+    --bs-dark-rgb: 135,134,128;      
+    --bs-light-rgb: 248, 247, 240; 
+    --bs-white-rgb: 255, 255, 255; 
+    --bs-be-rgb: 228, 226, 215; 
+    
+}
+
+.btn.btn-primary {
+    color: #fff !important;
+    background-color: #4BAF47 !important;
+    border-color: #4BAF47 !important;
+}
+
+.btn.btn-primary:hover {
+    background-color: #3e9a3d !important;
+    border-color: #3e9a3d !important;
+}
+
+.btn.btn-primary:active {
+    background-color: #368734 !important;
+    border-color: #368734 !important;
+}
+
+.btn.btn-primary:disabled {
+    background-color: #4BAF47 !important;
+    border-color: #4BAF47 !important;
+}
+
+
+
+body {
+    font-family: 'Manrope','Covered By Your Grace', sans-serif;
+    
+}
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700; 
+}
+p, span, li {
+    font-weight: 400;
+}
+
+/*butoocss*/
+
+
+.circle-icon {
+    width: 50px;            
+    aspect-ratio: 1 / 1;    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;       
+    font-size: 20px;
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Products Page";
+    Layout = "_Layout";
+    var products = new List<string> { "Apple","Banana" ,"Carrot", "Garlic","Grapes","Lecture"};
+    var prices = new List<float> { 50,20,50,30,100,40};
+    var categories = new List<string> { "Agriculture", "Farming","Fresh Vegetables"," Harvest","Organic Food"};
+}
+
+<div id="products_grid" class="container">
+    <div class=" my-5">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="border p-3 bg-light shadow-sm mb-4">
+                    <h5 class="fw-bold">Price</h5>
+                    <input type="range" class="form-range" min="10" max="200"/>
+                    <p class="text-muted small">$20 – $100</p>
+                </div>
+
+                <div>
+                    @Html.Partial("_Category", new { Category = categories })
+                </div>
+
+            </div>
+            <div class="col-md-9">
+                @Html.Partial("_ProductGrid", new { Products = products, Prices = prices })
+            </div>
+        </div>
+        
+    </div>
+</div>
