@@ -4,15 +4,17 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - Agriculture_Web</title>
+   
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
-    @* <link rel="stylesheet" href="~/Agriculture_Web.styles.css" asp-append-version="true"/> *@
+    <link rel="stylesheet" href="~/lib/bootstrap-slider/bootstrap-slider.min.css" />
+    <link rel="stylesheet" href="~/lib/select2/css/select2.min.css" />
     <link href="/lib/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="~/assets/css/vendor/animate.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/responsive.css" />
+    <link rel="stylesheet" href="~/css/custom.css" />
     
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  
-
+    
 </head>
 <body >
 <header>@await Html.PartialAsync("_Header")
@@ -26,12 +28,19 @@
 <footer >@await Html.PartialAsync("_Footer")
 </footer>
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script src="~/js/site.js" asp-append-version="true"></script>
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+<!-- Bootstrap Slider -->
+<script src="~/lib/bootstrap-slider/bootstrap-slider.min.js"></script>
+<script src="~/lib/select2/js/select2.min.js"></script>
+<script src="~/lib/bootstrap-typeahead/bootstrap3-typeahead.min.js"></script>
+<!-- Vendor -->
 <script src="~/assets/js/vendor/headhesive.min.js"></script>
 <script src="~/assets/js/theme.js"></script>
-<link href="~/assets/css/custom.css" rel="stylesheet">
-<script src="/assets/js/config.js"></script>
+<script src="~/assets/js/config.js"></script>
+
+<!-- Site scripts -->
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script src="~/js/ui.js"></script>
 @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

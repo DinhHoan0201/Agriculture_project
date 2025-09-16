@@ -15,7 +15,17 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        return View();
+        var products = new List<M_ProductModel>
+        {
+            new M_ProductModel { Name = "Apple", Price = 100 },
+            new M_ProductModel { Name = "Banana", Price = 50 },
+            new M_ProductModel { Name = "Apple", Price = 100 },
+            new M_ProductModel { Name = "Banana", Price = 50 },
+            new M_ProductModel { Name = "Carrot", Price = 30 },
+            new M_ProductModel { Name = "Garlic", Price = 70 },
+        };
+
+        return View(products);
     }
 
     public IActionResult Privacy()

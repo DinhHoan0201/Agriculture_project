@@ -3,10 +3,11 @@ var theme = {
     init: function () {
         theme.stickyHeader();
         theme.scrollAnimations();
+        theme.slideInLeft();
     },
 
     stickyHeader: () => {
-        const navbarWrapper = document.querySelector('.navbar-wrapper');
+        const navbarWrapper = document.querySelector('.navbar');
         if (!navbarWrapper) return;
 
         var options = {
@@ -36,7 +37,7 @@ var theme = {
         
         };
 
-        new Headhesive('.navbar-wrapper', options);
+        new Headhesive('.navbar', options);
     },
     scrollAnimations: function () {
         const observer = new IntersectionObserver((entries) => {
@@ -57,6 +58,14 @@ var theme = {
         document.querySelectorAll(".fade-on-scroll").forEach(el => {
             el.style.opacity = "0";
             observer.observe(el);
+        });
+    },
+    slideInLeft: function () {
+        document.addEventListener("DOMContentLoaded", function () {
+            const grid = document.getElementById("productGrid");
+            if (grid) {
+                grid.classList.add("animate__fadeInLeft"); 
+            }
         });
     }
     

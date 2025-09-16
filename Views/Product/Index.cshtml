@@ -1,30 +1,66 @@
-﻿@{
+﻿@model X.PagedList.IPagedList<M_ProductModel>
+@using X.PagedList.Mvc.Core;
+@{
     ViewData["Title"] = "Products Page";
     Layout = "_Layout";
-    var products = new List<string> { "Apple","Banana" ,"Carrot", "Garlic","Grapes","Lecture"};
-    var prices = new List<float> { 50,20,50,30,100,40};
     var categories = new List<string> { "Agriculture", "Farming","Fresh Vegetables"," Harvest","Organic Food"};
 }
 
 <div id="products_grid" class="container">
-    <div class=" my-5">
-        <div class="row">
-            <div class="col-md-3">
-                <div class="border p-3 bg-light shadow-sm mb-4">
-                    <h5 class="fw-bold">Price</h5>
-                    <input type="range" class="form-range" min="10" max="200"/>
-                    <p class="text-muted small">$20 – $100</p>
+    <div class="my-5 d-flex flex-column gap-3">
+        <div class="search-bar row ">
+            <div class="col-md-3"> <div class="filter-card">
+                    <input id="searchBox" type="text" class="search-box p-3 input search-box" placeholder="Search products...">
                 </div>
-
-                <div>
-                    @Html.Partial("_Category", new { Category = categories })
+            </div>
+            <div class="col-md-9 d-flex justify-content-between align-items-center">
+                <span class="text-muted small d-flex justify-content-between align-items-center">Showing 1–9 of 10 results</span>
+                <div class="filter-card">
+                    <select id="categoryFilter" class="form-select " multiple>
+                        <option value="fruits">Fruits</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="organic">Organic</option>
+                        <option value="harvest">Harvest</option>
+                    </select>
                 </div>
 
             </div>
-            <div class="col-md-9">
-                @Html.Partial("_ProductGrid", new { Products = products, Prices = prices })
+            
+        </div>
+
+        <div class="row ">
+            <div class="col-md-3">
+                <div class="price-filter card p-3 mb-4 d-flex flex-column gap-3">
+                    <h5 class="fw-bold mb-3">Price</h5>
+                    <input type="range" class="form-range" min="10" max="200" id="priceRange">
+                    <div class="d-flex justify-content-between align-items-center mt-2">
+                        <p id="priceValue" class="text-muted small mb-0">$20 – $100</p>
+                        <button class="btn btn-primary btn-sm px-3">Apply</button>
+                    </div>
+                </div>
+                @Html.Partial("_Category", new { Category = categories })
+               
+
+            </div>
+            <div class=" pagination-wrapper col-md-9 d-flex flex-column gap-4 " id="gridWrapper">
+                
+                @Html.Partial("_ProductGrid", Model)
+                <div class=" pagination-custom d-flex justify-content-center ">
+                    @Html.PagedListPager(
+                        Model,
+                        page => Url.Action("Index", "Product", new { page }),
+                        new PagedListRenderOptions()
+                        {
+                            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                            DisplayLinkToIndividualPages = true,
+                            LiElementClasses = new[] { "page-item" },
+                            PageClasses = new[] { "page-link" }
+                        }
+                    )</div>
             </div>
         </div>
-        
+
     </div>
+    
 </div>

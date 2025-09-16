@@ -1,0 +1,184 @@
+﻿:root {
+    --bs-primary-rgb: 75,175,71;     /* xanh lá */
+    --bs-success-rgb: 197,206,56;    /* xanh vàng */
+    --bs-warning-rgb: 238,192,68;    /* vàng cam */
+    --bs-danger-rgb: 255,62,29;      /* đỏ */
+    --bs-dark-rgb: 135,134,128;      /* xám đậm */
+    --bs-light-rgb: 248,247,240;     /* xám nhạt */
+    --bs-white-rgb: 255,255,255;     /* trắng */
+    --bs-be-rgb: 228,226,215;        /* be */
+}
+
+/* ========== IMG ========== */
+.img-hero {
+    height: 450px;
+    object-fit: cover;
+}
+
+/* ========== BUTTON PRIMARY ========== */
+.btn.btn-primary {
+    color: rgb(var(--bs-white-rgb));
+    background-color: rgb(var(--bs-primary-rgb));
+    border-color: rgb(var(--bs-primary-rgb));
+}
+.btn.btn-primary:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.9);
+    border-color: rgba(var(--bs-primary-rgb), 0.9);
+}
+.btn.btn-primary:active {
+    background-color: rgba(var(--bs-primary-rgb), 0.8);
+    border-color: rgba(var(--bs-primary-rgb), 0.8);
+}
+.btn.btn-primary:disabled {
+    background-color: rgb(var(--bs-primary-rgb));
+    border-color: rgb(var(--bs-primary-rgb));
+}
+
+/* ========== SEARCH INPUT ========== */
+.input.search-box {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background-color: rgb(var(--bs-warning-rgb));
+    color: rgb(var(--bs-white-rgb));
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+.search-box::placeholder {
+    color: rgba(var(--bs-white-rgb), 0.8);
+}
+button.search-box:hover {
+    background-color: rgba(var(--bs-warning-rgb), 0.85);
+}
+
+/* input search riêng */
+.search-input {
+    background-color: rgb(var(--bs-warning-rgb));
+    color: rgb(var(--bs-white-rgb));
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    font-size: 16px;
+}
+.search-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+    color: rgb(var(--bs-white-rgb));
+    pointer-events: none;
+}
+
+/* ========== NEWS CARD ========== */
+.news_cards:hover {
+    background-color: rgb(var(--bs-white-rgb));
+}
+
+/* ========== BODY ========== */
+body {
+    font-family: 'Manrope', sans-serif;
+}
+body p, body span, body li {
+    font-weight: 400;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+.circle-icon {
+    width: 50px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+/* ========== PAGINATION ========== */
+.pagination-custom .page-item {
+    margin-left: 15px;
+}
+.pagination-custom .page-link {
+    border-radius: 6px;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    padding: 0;
+    border: 1px solid rgb(var(--bs-be-rgb));
+    color: rgb(var(--bs-dark-rgb));
+    background-color: rgb(var(--bs-white-rgb));
+    transition: all 0.2s ease;
+}
+.pagination-custom .page-link:hover {
+    background-color: rgb(var(--bs-light-rgb));
+    color: rgb(var(--bs-dark-rgb));
+}
+.pagination-custom .page-item.active .page-link {
+    background-color: rgb(var(--bs-primary-rgb));
+    border-color: rgb(var(--bs-success-rgb));
+    color: rgb(var(--bs-white-rgb));
+    font-weight: bold;
+}
+
+/* ========== SELECT2 MULTIPLE ========== */
+.select2-container .select2-selection--multiple {
+    padding: 1rem;
+    border-radius: 0.375rem;
+    border: 1px solid #ced4da;
+    min-height: calc(2.25rem + 2px);
+}
+
+/* ========== PRICE RANGE ========== */
+.price-filter {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background-color: rgb(var(--bs-white-rgb));
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.form-range {
+    height: 6px;
+    padding: 0;
+    background: transparent;
+}
+.form-range::-webkit-slider-runnable-track,
+.form-range::-moz-range-track {
+    height: 6px;
+    background: #ddd;
+    border-radius: 4px;
+}
+.form-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgb(var(--bs-white-rgb));
+    border: 2px solid #000;
+    cursor: pointer;
+    margin-top: -6px;
+}
+.form-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgb(var(--bs-white-rgb));
+    border: 2px solid #000;
+    cursor: pointer;
+}
+
+#priceRange {
+    --val: 0%;
+}
+#priceRange::-webkit-slider-runnable-track {
+    background: linear-gradient(
+            to right,
+            rgb(var(--bs-warning-rgb)) var(--val),
+            #ddd var(--val)
+    );
+}

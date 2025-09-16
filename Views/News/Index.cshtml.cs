@@ -1,0 +1,11 @@
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace Agriculture_Web.Views.News;
+
+public class Index : PageModel
+{
+    public void OnGet()
+    {
+        
+    }
+}

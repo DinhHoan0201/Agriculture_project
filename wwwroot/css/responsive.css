@@ -1,0 +1,72 @@
+﻿
+@media (max-width: 576px) {
+    #a_navLogo img {
+        height: 40px;
+    .icon_call + div,
+    .icon_email + div,
+    .icon_location + div {
+        display: none;
+    }
+        
+    #mainNav .navbar-nav {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+    }
+        
+    .icon_cart + span {
+        font-size: 0.65rem;
+    }
+}
+
+
+@media (min-width: 577px) and (max-width: 768px) {
+    #a_navLogo img {
+        height: 50px;
+    }
+    
+    #div_headerTop .d-flex > div {
+        padding: 0.5rem !important;
+    }
+
+    #mainNav .navbar-nav {
+        gap: 1rem;
+    }
+}
+    
+@media (min-width: 769px) and (max-width: 992px) {
+    #a_navLogo img {
+        height: 60px;
+    }
+    
+    #mainNav .nav-link {
+        font-size: 0.9rem;
+    }
+    #div_headerTop .d-flex > div {
+        padding: 0.75rem !important;
+    }
+}
+    
+@media (min-width: 993px) and (max-width: 1200px) {
+    #a_navLogo img {
+        height: 70px;
+    }
+
+    #mainNav .navbar-nav {
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    #a_navLogo img {
+        height: 80px;
+    }
+
+    #mainNav .navbar-nav {
+        gap: 2rem;
+    }
+
+    #div_headerTop .d-flex > div {
+        padding: 1rem 1.5rem;
+    }
+}}

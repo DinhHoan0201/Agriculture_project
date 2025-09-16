@@ -1,11 +1,10 @@
 ﻿@using Agriculture_Web.Views.Shared
+@model List<M_ProductModel>
 @{
     ViewData["Title"] = "Home Page";
     var items = new List<string> { "Quality Organic Food", "Professional Farmers", "Quality Products" };
     var colors = new List<string> { "bg-primary","bg-success" ,"bg-warning" };
     var contents = new List<string> { "There are variation You need to be sure there is anything hidden in the middle of text.", "There are variation You need to be sure there is anything hidden in the middle of text. 2", "There are variation You need to be sure there is\nanything hidden in the middle of text.3" };
-    var products = new List<string> { "Apple","Banana" ,"Carrot", "Garlic","Grapes","Lecture"};
-    var prices = new List<float> { 50,20,50,30,100,40};
     var categories = new List<string> { "Agriculture", "Farming","Fresh Vegetables"," Harvest","Organic Food"};
     var titles = new List<string> { "Tittle1" ,"Tittle2" ,"Tittle3" ,"Tittle4" ,};
     var news = new List<dynamic>
@@ -48,8 +47,13 @@
                 @Html.Partial("_Category", new{Category=categories})
             </div>
             
-            <div class="col-md-9">
-                @Html.Partial("_ProductGrid", new { Products = products, Prices = prices })
+            <div class="col-md-9">  
+                @Html.Partial("_ProductGrid", Model)
+                <div class="mt-4 text-center">
+                    <button class="btn btn-primary" href="/Product">
+                        Discover More
+                    </button>
+                </div>
             </div>
         </div>
     </div>
