@@ -2561,3 +2561,4 @@ E:\Agriculture_Web\obj\Debug\net9.0\compressed\5p4jz8g1td-ozkdv60e2y.gz
 E:\Agriculture_Web\obj\Debug\net9.0\compressed\hf55uvmhdn-q38x2tsd17.gz
 E:\Agriculture_Web\obj\Debug\net9.0\compressed\wm3efllbag-zhjd75shqq.gz
 E:\Agriculture_Web\obj\Debug\net9.0\compressed\oygjuplf5d-bbh07gw8vn.gz
+E:\Agriculture_Web\bin\Debug\net9.0\Newtonsoft.Json.dll

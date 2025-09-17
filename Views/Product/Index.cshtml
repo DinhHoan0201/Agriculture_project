@@ -1,4 +1,5 @@
-﻿@model X.PagedList.IPagedList<M_ProductModel>
+﻿@using X.PagedList
+@model IPagedList<Agriculture_Web.Models.M_ProductModel>
 @using X.PagedList.Mvc.Core;
 @{
     ViewData["Title"] = "Products Page";
@@ -42,10 +43,10 @@
                
 
             </div>
-            <div class=" pagination-wrapper col-md-9 d-flex flex-column gap-4 " id="gridWrapper">
-                
+            <div class="pagination-wrapper col-md-9 d-flex flex-column gap-4" id="gridWrapper">
                 @Html.Partial("_ProductGrid", Model)
-                <div class=" pagination-custom d-flex justify-content-center ">
+
+                <div class="pagination-custom d-flex justify-content-center">
                     @Html.PagedListPager(
                         Model,
                         page => Url.Action("Index", "Product", new { page }),
@@ -57,7 +58,8 @@
                             LiElementClasses = new[] { "page-item" },
                             PageClasses = new[] { "page-link" }
                         }
-                    )</div>
+                    )
+                </div>
             </div>
         </div>
 
