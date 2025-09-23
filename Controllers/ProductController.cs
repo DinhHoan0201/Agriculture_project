@@ -1,4 +1,5 @@
-﻿using Agriculture_Web.Models;
+﻿using Agriculture_Web.Lib;
+using Agriculture_Web.Models;
 using Agriculture_Web.Services;
 using Microsoft.AspNetCore.Mvc;
 using X.PagedList;
@@ -9,34 +10,46 @@ namespace Agriculture_Web.Controllers
     public class ProductController : Controller
     {
         private readonly IS_ProductService _productService;
+        private readonly IS_CategoryService _categoryService;
 
-        public ProductController(IS_ProductService productService)
+        public ProductController(IS_ProductService productService, IS_CategoryService categoryService)
         {
             _productService = productService;
+            _categoryService = categoryService;
         }
-        
-    
 
-        public async Task<IActionResult> Index(int page = 1, int pageSize = 9)
+        public async Task<IActionResult> Index(string? category ,float? maxPrice,int page = 1, int pageSize = 9)
         {
-            var allProducts = await _productService.GetAllCachedProductsAsync(0, 50);
+            var allProducts = await _productService.GetAllCachedProductsAsync(24, 50);
+            
 
+            if (maxPrice.HasValue)
+            {
+                allProducts = allProducts
+                    .Where(p => p.MaxPriceOut <= (float)maxPrice.Value)
+                    .ToList();
+            }
+            if (!string.IsNullOrEmpty(category))
+            {
+                allProducts = allProducts
+                    .Where(p => p.CategoryObj != null && p.CategoryObj.Name == category)
+                    .ToList();
+            }
             var pagedProducts = allProducts.ToPagedList(page, pageSize);
 
-            return View(pagedProducts); 
-        }
-
-        
-        public async Task<IActionResult> ApiPaging(int page = 1, int pageSize = 9, int supplierId = 0)
-        {
-            var response = await _productService.GetProductsAsync(supplierId, page, pageSize);
-
-            if (response.result == 1 && response.data != null)
+            var vm = new M_HomeViewModel
             {
-                return View("Index", response.data);
-            }
+                AllProducts = pagedProducts.ToList(),
+                Menus = (await _categoryService.GetMenuAsync(GlobalVariables.supplierID)).data,
+                MaxProductPrice = allProducts.Any() ? allProducts.Max(p => p.MaxPriceOut) + 50000f : 0f,
+                SelectedCategory = category
+            };
 
-            return View("Index", new List<M_ProductModel>());
+            ViewBag.PagedProducts = pagedProducts;
+            ViewBag.MaxPrice = maxPrice;
+            ViewBag.Category = category; 
+            return View(vm);
         }
+
     }
 }

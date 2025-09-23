@@ -1,18 +1,39 @@
 document.addEventListener("DOMContentLoaded", function () {
     const range = document.getElementById("priceRange");
     const valueText = document.getElementById("priceValue");
-
+    const applyBtn = document.getElementById("applyBtn");
+    
     function update() {
         const val = range.value;
-        const percent = ((val - range.min) / (range.max - range.min)) * 100;
-        range.style.setProperty("--val", percent + "%");
-        valueText.innerText = `$${val}`;
-        console.log(val);
+        const min = range.min;
+        const max = range.max;
+        valueText.innerText = `${min}VND – ${val}VND`;
     }
-
-    update(); // chạy khi load
+    update(); 
     range.addEventListener("input", update);
+    applyBtn.addEventListener("click", function () {
+        const val = range.value;
+        console.log("Gia dc chon : " ,val);
+        window.location.href= `/Product/Index?maxPrice=${val}`;
+    });
 });
+//filterbyname
+document.addEventListener("DOMContentLoaded", function () {
+    const categoryFilter = document.getElementById("categoryFilter");
+    console.log("categoryFilter:", categoryFilter);
+        if (categoryFilter) {
+            categoryFilter.addEventListener("change", function () {
+                const selectedCategory = categoryFilter.value;
+                console.log("selectedCategory:", selectedCategory);
+                let url = `/Product/Index?`;
+                if (selectedCategory) {
+                    url += `category=${encodeURIComponent(selectedCategory)}&`;
+                }
+                console.log("Redirecting to:", url);
+                window.location.href = url;
+            });
+        }
+})
 
 //searchbox
 $('#searchBox').typeahead({
@@ -37,4 +58,6 @@ $(document).ready(function() {
         width: '100%'
     });
 });
+
+
 

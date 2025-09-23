@@ -1,28 +1,28 @@
 ﻿@model IEnumerable<Agriculture_Web.Models.M_ProductModel>
-
-<div class="row g-4">
-    @if (Model != null && Model.Any())
-    {
-        @foreach (var item in Model)
+@if (Model != null && Model.Any())
+{
+    <div class="row g-3">
+        @foreach (var product in Model)
         {
-            <div class="col-md-4 text-center">
-                <a asp-controller="Product" asp-action="Detail" asp-route-id="@item.Id" 
-                   class="text-decoration-none text-dark d-block h-100">
-                    <div class="card shadow-sm h-100">
-                        <img src="@item.Image" class="card-img-top" 
-                             alt="@item.Name" 
-                             style="height:200px;object-fit:cover;">
-                        <div class="card-body">
-                            <h6 class="fw-bold">@item.Name</h6>
-                            <p class="text-primary mb-0">₫ @item.Price</p>
-                        </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <img src="@(string.IsNullOrEmpty(product.Image) 
+                                  ? Url.Content("~/assets/img/sample.png    ") 
+                                  : product.Image)"
+                         class="card-img-top"
+                         alt="@product.Name"
+                         onerror="this.onerror=null;this.src='/assets/img/sample.png';" />
+
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <h5 class="text-primary">@product.ProductPriceObj.First().PriceOut VND</h5>
                     </div>
-                </a>
+                </div>
             </div>
         }
-    }
-    else
-    {
-        <p class="text-muted">No products available.</p>
-    }
-</div>
+    </div>
+}
+else
+{
+    <p>Không có sản phẩm nào.</p>
+}

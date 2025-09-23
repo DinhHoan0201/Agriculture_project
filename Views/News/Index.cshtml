@@ -1,13 +1,11 @@
-﻿@model X.PagedList.IPagedList<M_ProductModel>
-@{
-    Layout = "_Layout";
-    var categories = new List<string> { "Agriculture", "Farming","Fresh Vegetables"," Harvest","Organic Food"};
-    var news = new List<dynamic>
-    {
-        new { Title = "Bringing Food Production Back To Cities", Date = "January 2nd", Author = "Dinh Hoan", Comments = 1, Image = "assets/img/sample1.jpg" },
-        new { Title = "The Future of Sustainable Agriculture", Date = "February 10th", Author = "Mai Thanh", Comments = 3, Image = "assets/img/sample1.jpg" },
-        new { Title = "Organic Farming Trends in 2025", Date = "March 5th", Author = "Nguyen An", Comments = 5, Image = "assets/img/sample1.jpg" }
-    };
+﻿@model Agriculture_Web.Models.M_HomeViewModel
+@{Layout = "_Layout";
+  var news = new List<dynamic>
+  {
+      new { Title = "Bringing Food Production Back To Cities", Date = "January 2nd", Author = "Dinh Hoan", Comments = 1, Image = "assets/img/sample1.jpg" },
+      new { Title = "The Future of Sustainable Agriculture", Date = "February 10th", Author = "Mai Thanh", Comments = 3, Image = "assets/img/sample1.jpg" },
+      new { Title = "Organic Farming Trends in 2025", Date = "March 5th", Author = "Nguyen An", Comments = 5, Image = "assets/img/sample1.jpg" }
+  };
 }
 <div class="container my-5">
     <div id="news_grid" class="row">
@@ -71,7 +69,6 @@
                         </div>
 
                     }
-                    
 
                 </div>
             </div>
@@ -79,7 +76,7 @@
 
   <!-- Categories -->
   <div class="card border-0 bg-light">
-      @Html.Partial("_Category", new { Category = categories })
+      @Html.Partial("_Category",Model.Menus )
   </div>
 
 </div>

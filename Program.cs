@@ -14,21 +14,19 @@ builder.Services.AddHttpClient("default", c =>
 
 builder.Services.AddScoped<ICallApi>(sp =>
     new Call_Api(sp.GetRequiredService<IHttpClientFactory>(), "default"));
-
 builder.Services.AddScoped<IS_ProductService, S_ProductService>();
+builder.Services.AddScoped<IS_CategoryService, S_CategoryService>(); 
+builder.Services.AddScoped<IS_NewsService, S_NewsService>();
+
 builder.Services.AddMemoryCache();
 
-// 2. Build app
 var app = builder.Build();
 
-// 3. Preload cache ngay khi app khởi động
 using (var scope = app.Services.CreateScope())
 {
     var productService = scope.ServiceProvider.GetRequiredService<IS_ProductService>();
-    await productService.GetAllCachedProductsAsync(0, 200);
+    await productService.GetAllCachedProductsAsync(GlobalVariables.supplierID, 50);
 }
-
-// 4. Middleware pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

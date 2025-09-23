@@ -2,9 +2,22 @@
 
 public class M_NewItemsModel
 {
-    public string Title { get; set; }
-    public string Date { get; set; }
-    public string Author { get; set; }
-    public int Comments { get; set; }
-    public string Image { get; set; }
+    public string title { get; set; }
+    public string detail { get; set; }
+    public int viewNumber { get; set; }
+    public string description { get; set; }
+    public categoryObj categoryObj { get; set; }
+    public imageObj imageObj { get; set; }
+    public string timer { get; set; }
+}
+
+public class categoryObj
+{
+    public string name { get; set; }
+    
+}
+
+public class imageObj
+{
+    public string relativeUrl { get; set; }
 }

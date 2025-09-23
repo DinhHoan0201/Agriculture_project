@@ -19,9 +19,25 @@ public class M_ProductModel
     [JsonProperty("imageObj")]
     public ImageObj ImageObj { get; set; }
     
-    public string Image => ImageObj?.relativeUrl;   
+    public string Image => ImageObj?.relativeUrl;  
+    
+    [JsonProperty("categoryObj")]
+    public CategoryObj CategoryObj { get; set; }
+    
+    
+    [JsonProperty("productPriceObjs")]
+    public List<ProductPriceObj> ProductPriceObj { get; set; }
+    public float MaxPriceOut =>
+        ProductPriceObj != null && ProductPriceObj.Any()
+            ? ProductPriceObj.Max(pp => pp.PriceOut)
+            : 0f;
 }
 
+public class CategoryObj
+{
+    [JsonProperty("name")]
+    public string Name { get; set; }
+}
 public class ImageObj
 {
     [JsonProperty("relativeUrl")]
@@ -32,4 +48,9 @@ public class ImageObj
 
     [JsonProperty("mediumUrl")]
     public string mediumUrl { get; set; }
+}
+
+public class ProductPriceObj
+{
+    public float PriceOut { get; set; }
 }

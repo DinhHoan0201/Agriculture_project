@@ -7,7 +7,7 @@ namespace Agriculture_Web.Services;
 public interface IS_ProductService
 {
     Task<ResponseData<List<M_ProductModel>>> GetProductsAsync(int supplierId, int page, int pageSize);
-    Task<List<M_ProductModel>> GetAllCachedProductsAsync(int supplierId, int recordNumber); // preload & cache
+    Task<List<M_ProductModel>> GetAllCachedProductsAsync(int supplierId, int recordNumber); 
 }
 
 public class S_ProductService : IS_ProductService
@@ -27,7 +27,7 @@ public class S_ProductService : IS_ProductService
     {
         var dict = new Dictionary<string, dynamic>
         {
-            { "supplierId", supplierId },
+            { "supplierId", supplierId},
             { "page", page },
             { "recordNumber", pageSize }
         };
