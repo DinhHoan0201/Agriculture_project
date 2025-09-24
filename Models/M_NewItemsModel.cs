@@ -8,15 +8,13 @@ public class M_NewItemsModel
     public string description { get; set; }
     public categoryObj categoryObj { get; set; }
     public imageObj imageObj { get; set; }
-    public string timer { get; set; }
+    public DateTime timer { get; set; }
 }
-
 public class categoryObj
 {
     public string name { get; set; }
     
 }
-
 public class imageObj
 {
     public string relativeUrl { get; set; }

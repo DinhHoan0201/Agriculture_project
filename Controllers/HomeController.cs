@@ -28,7 +28,7 @@ public class HomeController : Controller
         {
             Menus = (await _categoryService.GetMenuAsync(GlobalVariables.supplierID)).data ?? new List<M_CategoryModel>(),
             AllProducts = allProducts,
-            New = (await _newsService.GetAllNewAsync(GlobalVariables.supplierID, 10)).data,
+            New = (await _newsService.GetAllNewAsync(GlobalVariables.supplierID, 10)).data?? new List<M_NewItemsModel>()
         };
 
         return View(vm);

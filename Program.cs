@@ -17,7 +17,6 @@ builder.Services.AddScoped<ICallApi>(sp =>
 builder.Services.AddScoped<IS_ProductService, S_ProductService>();
 builder.Services.AddScoped<IS_CategoryService, S_CategoryService>(); 
 builder.Services.AddScoped<IS_NewsService, S_NewsService>();
-
 builder.Services.AddMemoryCache();
 
 var app = builder.Build();
@@ -39,8 +38,12 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthorization();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllerRoute(
+        name: "default",
+        pattern: "{controller=Home}/{action=Index}/{id?}");
+});
+
 
 app.Run();

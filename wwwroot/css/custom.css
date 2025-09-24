@@ -50,8 +50,8 @@
 .search-box::placeholder {
     color: rgba(var(--bs-white-rgb), 0.8);
 }
-button.search-box:hover {
-    background-color: rgba(var(--bs-warning-rgb), 0.85);
+button.search-box {
+    background-color: rgba(var(--bs-warning-rgb));
 }
 
 /* input search riêng */
@@ -133,52 +133,12 @@ h1, h2, h3, h4, h5, h6 {
     border: 1px solid #ced4da;
     min-height: calc(2.25rem + 2px);
 }
-
-/* ========== PRICE RANGE ========== */
-.price-filter {
-    border: 1px solid #eee;
-    border-radius: 10px;
-    background-color: rgb(var(--bs-white-rgb));
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+/*//*/
+.overlay-content {
+    bottom: 30%;
+    left: 0;
 }
-.form-range {
-    height: 6px;
-    padding: 0;
-    background: transparent;
-}
-.form-range::-webkit-slider-runnable-track,
-.form-range::-moz-range-track {
-    height: 6px;
-    background: #ddd;
-    border-radius: 4px;
-}
-.form-range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: rgb(var(--bs-white-rgb));
-    border: 2px solid #000;
-    cursor: pointer;
-    margin-top: -6px;
-}
-.form-range::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: rgb(var(--bs-white-rgb));
-    border: 2px solid #000;
-    cursor: pointer;
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
 
-#priceRange {
-    --val: 0%;
-}
-#priceRange::-webkit-slider-runnable-track {
-    background: linear-gradient(
-            to right,
-            rgb(var(--bs-warning-rgb)) var(--val),
-            #ddd var(--val)
-    );
-}

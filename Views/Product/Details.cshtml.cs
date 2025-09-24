@@ -2,7 +2,7 @@
 
 namespace Agriculture_Web.Views.Product;
 
-public class Detail : PageModel
+public class Details : PageModel
 {
     public void OnGet()
     {

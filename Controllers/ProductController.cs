@@ -18,10 +18,10 @@ namespace Agriculture_Web.Controllers
             _categoryService = categoryService;
         }
 
-        public async Task<IActionResult> Index(string? category ,float? maxPrice,int page = 1, int pageSize = 9)
+        public async Task<IActionResult> Index(string? category, float? maxPrice, int page = 1, int pageSize = 9)
         {
             var allProducts = await _productService.GetAllCachedProductsAsync(24, 50);
-            
+
 
             if (maxPrice.HasValue)
             {
@@ -29,12 +29,14 @@ namespace Agriculture_Web.Controllers
                     .Where(p => p.MaxPriceOut <= (float)maxPrice.Value)
                     .ToList();
             }
+
             if (!string.IsNullOrEmpty(category))
             {
                 allProducts = allProducts
                     .Where(p => p.CategoryObj != null && p.CategoryObj.Name == category)
                     .ToList();
             }
+
             var pagedProducts = allProducts.ToPagedList(page, pageSize);
 
             var vm = new M_HomeViewModel
@@ -47,9 +49,22 @@ namespace Agriculture_Web.Controllers
 
             ViewBag.PagedProducts = pagedProducts;
             ViewBag.MaxPrice = maxPrice;
-            ViewBag.Category = category; 
+            ViewBag.Category = category;
             return View(vm);
         }
 
+        public async Task<IActionResult> Details(int id)
+        {
+            var response = await _productService.GetDetailById(GlobalVariables.supplierID, id);
+            Console.WriteLine($"API Response: {System.Text.Json.JsonSerializer.Serialize(response)}");
+            if (response == null || response.data == null )
+            {
+                return NotFound("Không tìm thấy sản phẩm");
+            }
+
+            var product = response.data; 
+
+            return View(product); 
+        }
     }
 }

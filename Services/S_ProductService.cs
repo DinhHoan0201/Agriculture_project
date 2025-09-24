@@ -6,8 +6,8 @@ namespace Agriculture_Web.Services;
 
 public interface IS_ProductService
 {
-    Task<ResponseData<List<M_ProductModel>>> GetProductsAsync(int supplierId, int page, int pageSize);
     Task<List<M_ProductModel>> GetAllCachedProductsAsync(int supplierId, int recordNumber); 
+    Task<ResponseData<M_ProductDetaiModel>> GetDetailById(int supplierId, int id);
 }
 
 public class S_ProductService : IS_ProductService
@@ -62,5 +62,18 @@ public class S_ProductService : IS_ProductService
         _cache.Set(CacheKey, products, TimeSpan.FromMinutes(10));
 
         return products;
+    }
+
+    public async Task<ResponseData<M_ProductDetaiModel>> GetDetailById(int supplierId, int id)
+    {
+        var dict = new Dictionary<string, dynamic>
+        {
+            { "id", id },
+            { "supplierId", supplierId },   
+           
+        };
+        return await _callApi.GetResponseDataAsync<M_ProductDetaiModel>(
+            "/Product/getProductById",
+            dict);
     }
 }
