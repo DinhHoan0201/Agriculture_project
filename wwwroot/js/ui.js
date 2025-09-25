@@ -17,6 +17,49 @@ document.addEventListener("DOMContentLoaded", function () {
         window.location.href= `/Product/Index?maxPrice=${val}`;
     });
 });
+//contactform//
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("#contact_form");
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const nameInput = document.getElementById("name").value.trim();
+        const emailInput = document.getElementById("email").value.trim();
+        const phoneInput = document.getElementById("phone").value.trim();
+        const messageInput = document.getElementById("message").value.trim();
+        try {
+            const formData = new FormData();
+            formData.append("SupplierId", 24);
+            formData.append("Name", nameInput);
+            formData.append("Email", emailInput);
+            formData.append("PhoneNumber", phoneInput);
+            formData.append("Title", "Phản hồi khách hàng");
+            formData.append("Detail", messageInput);
+            formData.append("CreatedAt", new Date().toISOString());
+
+            const response = await fetch("/Contact/Create", {
+                method: "POST",
+                body: formData
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                if (result.result === 1) {
+                    Swal.fire("Thành công", "Cảm ơn bạn đã đóng góp ý kiến!", "success");
+                    form.reset();
+                } else {
+                    Swal.fire("Lỗi", result.error?.message || "Không thể gửi liên hệ", "error");
+                }
+            } else {
+                Swal.fire("Lỗi", "Kết nối thất bại", "error");
+            }
+        } catch (err) {
+            Swal.fire("Lỗi", err.message, "error");
+        }
+    });
+});
+
 //filterbyname
 document.addEventListener("DOMContentLoaded", function () {
     const categoryFilter = document.getElementById("categoryFilter");

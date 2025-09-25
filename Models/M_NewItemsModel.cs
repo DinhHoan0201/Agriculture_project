@@ -2,6 +2,7 @@
 
 public class M_NewItemsModel
 {
+    public int id { get; set; }
     public string title { get; set; }
     public string detail { get; set; }
     public int viewNumber { get; set; }

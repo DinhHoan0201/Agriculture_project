@@ -21,13 +21,21 @@ public class NewsController : Controller
         var newsList = newsResponse.data ?? new List<M_NewItemsModel>();
         var vm = new M_HomeViewModel
         {
-            Menus = (await _categoryService.GetMenuAsync(24)).data ?? new List<M_CategoryModel>(),
             LatestNews = newsList.OrderByDescending(n => n.timer).FirstOrDefault(),
             New = (await _newsService.GetAllNewAsync(GlobalVariables.supplierID, 10)).data?? new List<M_NewItemsModel>()
         };
         return View(vm);
     }
-    
-    
-    
+
+    public async Task<IActionResult> showbyID(int id)
+    {
+        var news = await _newsService.GetById(id);
+        var vm = new M_HomeViewModel
+        {
+            New = (await _newsService.GetAllNewAsync(GlobalVariables.supplierID, 10)).data ?? new List<M_NewItemsModel>(),
+            LatestNews = news.data ,
+        };
+        return View("Index",vm);
+        
+    }
 }

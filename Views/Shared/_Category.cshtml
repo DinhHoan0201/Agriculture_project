@@ -1,12 +1,16 @@
 ﻿@model IEnumerable<Agriculture_Web.Models.M_CategoryModel>
 
 <div class="border p-3 bg-white shadow-sm">
+    <h4>Loại sản phẩm</h4>
     <ul class="list-unstyled">
         @foreach (var menu in Model)
-        {
-            <li class="mb-2">
-                <span>@menu.name</span>
-            </li>
+        {   
+            <a asp-controller="Product" asp-action="filterbyCategoryid" asp-route-categoryId="@menu.ChildMenu[0].id">
+                <li class="mb-2">
+                    <span>@menu.name</span>
+                </li>
+            </a>
+           
         }
     </ul>
 </div>

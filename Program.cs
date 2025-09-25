@@ -17,6 +17,7 @@ builder.Services.AddScoped<ICallApi>(sp =>
 builder.Services.AddScoped<IS_ProductService, S_ProductService>();
 builder.Services.AddScoped<IS_CategoryService, S_CategoryService>(); 
 builder.Services.AddScoped<IS_NewsService, S_NewsService>();
+builder.Services.AddScoped<IS_ContactService, S_ContactService>();
 builder.Services.AddMemoryCache();
 
 var app = builder.Build();

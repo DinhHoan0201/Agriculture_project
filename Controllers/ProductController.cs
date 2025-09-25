@@ -66,5 +66,39 @@ namespace Agriculture_Web.Controllers
 
             return View(product); 
         }
+
+        public async Task<IActionResult> filterbyCategoryid(int categoryId,string? category, float? maxPrice, int page = 1, int pageSize = 9)
+        {
+             var allProducts = await _productService.GetAllCachedProductsAsync(categoryId,20);
+            
+            if (maxPrice.HasValue)
+            {
+                allProducts = allProducts
+                    .Where(p => p.MaxPriceOut <= (float)maxPrice.Value)
+                    .ToList();
+            }
+
+            if (!string.IsNullOrEmpty(category))
+            {
+                allProducts = allProducts
+                    .Where(p => p.CategoryObj != null && p.CategoryObj.Name == category)
+                    .ToList();
+            }
+
+            var pagedProducts = allProducts.ToPagedList(page, pageSize);
+
+            var vm = new M_HomeViewModel
+            {
+                AllProducts = pagedProducts.ToList(),
+                Menus = (await _categoryService.GetMenuAsync(GlobalVariables.supplierID)).data,
+                MaxProductPrice = allProducts.Any() ? allProducts.Max(p => p.MaxPriceOut) + 50000f : 0f,
+                SelectedCategory = category
+            };
+
+            ViewBag.PagedProducts = pagedProducts;
+            ViewBag.MaxPrice = maxPrice;
+            ViewBag.Category = category;
+            return View("Index",vm);
+        }
     }
 }

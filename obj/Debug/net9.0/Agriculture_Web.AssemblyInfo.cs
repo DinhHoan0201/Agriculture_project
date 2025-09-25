@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Agriculture_Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fd3b163071a5128df8eba7a08ccb2b5777022ecf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cb44eb2d366e513794d97e08167fc28eb9bd5573")]
 [assembly: System.Reflection.AssemblyProductAttribute("Agriculture_Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Agriculture_Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

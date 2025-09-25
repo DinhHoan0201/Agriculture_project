@@ -7,40 +7,22 @@
 }
 
 <div id="products_grid" class="container">
-    <div class="my-5 d-flex flex-column gap-3">
-        <div class="search-bar row ">
-            <div class="col-md-3"> <div class="filter-card">
+    <div class="my-5 ">
+        <div class="row ">
+            <div class="col-md-3 d-flex flex-column gap-3">
+                <div class="filter-card">
                     <input id="searchBox" type="text" class="search-box p-3 input search-box" placeholder="Tìm kiếm sản phẩm...">
                 </div>
-            </div>
-            <div class="col-md-9 d-flex justify-content-between align-items-center">
-                <div  class="filter-card">
-                    <select id="categoryFilter" class="form-select " multiple>
-                        @foreach (var category in Model.Menus)
-                        {
-                            <option value="@category.name"
-                                    selected="@(Model.SelectedCategory== category.name ? "selected" : null)">
-                                @category.name
-                            </option>
-                        }
-                    </select>
-                </div>
-            </div>
-            
-        </div>
-
-        <div class="row ">
-            <div class="col-md-3">
+                
                 <div class="price-filter card p-3 mb-4 d-flex flex-column gap-3">
                     <h5 class="fw-bold mb-3">Mức giá</h5>
-                    <input type="range" class="form-range" min="0"  max="@Model.MaxProductPrice" value="@(ViewBag.MaxPrice ?? 0)"  id="priceRange">
+                    <input type="range" class="form-range" min="0" max="@Model.MaxProductPrice" value="@(ViewBag.MaxPrice ?? 0)" id="priceRange">
                     <div class="d-flex justify-content-between align-items-center mt-2">
                         <p id="priceValue" class="text-muted small mb-0">0 – @Model.MaxProductPrice VND</p>
                         <button id="applyBtn" class="btn btn-primary btn-sm px-3">Áp dụng</button>
                     </div>
                 </div>
                 <partial name="_Category" model="Model.Menus"/>
-               
 
             </div>
             <div class="pagination-wrapper col-md-9 d-flex flex-column gap-4" id="gridWrapper">

@@ -37,7 +37,7 @@
                     <h5 class="fw-bold mb-3">Latest Posts</h5>
                     @foreach(var item in Model.New) 
                     {
-                        <div class="d-flex mb-3 p-2 rounded bg-transparent news_cards">
+                        <a asp-controller="News" asp-action="showbyID" asp-route-id="@item.id" class="text-decoration-none "> <div class="d-flex mb-3 p-2 rounded bg-transparent news_cards">
                             <img src="@item.imageObj.relativeUrl" class="rounded me-3 align-self-center" width="70" height="70">
                             <div class="d-flex flex-column justify-content-start">
                                 <div class="d-flex align-items-center gap-2 mb-1">
@@ -46,14 +46,11 @@
                                 </div>
                                 <a href="#" class="fw-bold text-dark text-decoration-none">@item.title</a>
                             </div>
-                        </div>
+                        </div></a>
+                       
                     }
                 </div>
             </div>
-  <!-- Categories -->
-  <div class="card border-0 bg-light">
-      @Html.Partial("_Category",Model.Menus )
-  </div>
 </div>
     </div>
 </div>

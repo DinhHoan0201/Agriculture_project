@@ -3,18 +3,10 @@
 
 @{
     ViewData["Title"] = "Home Page";
-    var items = new List<string> { "Quality Organic Food", "Professional Farmers", "Quality Products" };
-    var colors = new List<string> { "bg-primary","bg-success" ,"bg-warning" };
-    var contents = new List<string>
-    {
-        "There are variation You need to be sure there is anything hidden in the middle of text.",
-        "There are variation You need to be sure there is anything hidden in the middle of text. 2",
-        "There are variation You need to be sure there is anything hidden in the middle of text. 3"
-    };
 }
 
 <!-- Banner -->
-<div id="bannerCarousel" class="carousel slide mb-5" data-bs-ride="carousel" data-bs-interval="3000">
+<div id="bannerCarousel" class="carousel slide mb-5" data-bs-ride="carousel" data-bs-interval="1500">
     <div class="carousel-inner">
         <div class="carousel-item active">
             <img src="~/assets/img/banner1.jpg" class="d-block w-100" alt="Banner 1">
@@ -76,20 +68,35 @@
     <div class="div_evaluateContent my-5 fade-on-scroll">
         <div class="row align-items-center">
             <div class="col-md-7 text-center">
-                <img src="~/assets/img/sample.png" class="img-fluid mb-2" />
+                <div id="bannerCarousel" class="carousel slide mb-2" data-bs-ride="carousel" data-bs-interval="2000">
+                    <div class="carousel-inner">
+                        @for (int i = 0; i < Model.Introduce.Count; i++)
+                        {
+                            var item = Model.Introduce[i];
+                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                <img src="@item.ImageIntroduceObj?.relativeUrl"
+                                     class="d-block w-100 rounded img-hero"
+                                     alt="@item.title"
+                                     style="object-fit:cover; height:400px;" />
+                            </div>
+                        }
+                    </div>
+                </div>
             </div>
+
+            
+            
             <div class="col-md-5 d-flex flex-column gap-3">
                 <h1 class="fw-bold mb-2">Tại sao chọn công ty chúng tôi</h1>
-                <p class="text-muted">There are many variations...</p>
-                @for (int i = 0; i < items.Count; i++)
+                @foreach(var item in @Model.Introduce)
                 {
                     <div class="d-flex align-items-start mb-3">
-                        <div class="circle-icon text-white @colors[i] me-3">
+                        <div class="circle-icon text-white @item.color me-3"  style="width: 30px;height: 30px;">
                             <i class="bi bi-check"></i>
                         </div>
                         <div>
-                            <h4 class="fw-bold mb-1">@items[i]</h4>
-                            <p class="text-muted mb-0 ps-3">@contents[i]</p>
+                            <h4 class="fw-bold mb-1">@item.title</h4>
+                            <p class="text-muted mb-0 ps-3">@item.description</p>
                         </div>
                     </div>
                 }
@@ -104,23 +111,26 @@
             @foreach (var item in Model.New)
             {
                 <div class="col-md-4 mb-4">
-                    <img src="@item.imageObj.relativeUrl" class="img-fluid d-block mx-auto" />
-                    <div class="text-center mt-n3 position-relative">
-                        <button class="btn btn-primary position-relative top-50 translate-middle-y">
-                            @item.timer.ToString("dd/MM/yyyy")
-                        </button>
-                        <div class="d-flex justify-content-center gap-3 my-2">
-                            <div>
-                                <i class="bi bi-person-circle text-warning"></i>
-                                <span class="text-dark">@item.description</span>
+                    <a  asp-controller="News" asp-action="showbyID" asp-route-id="@item.id" class="text-decoration-none ">
+                        <img src="@item.imageObj.relativeUrl" class="img-fluid d-block mx-auto"/>
+                        <div class="text-center mt-n3 position-relative">
+                            <button class="btn btn-primary position-relative top-50 translate-middle-y">
+                                @item.timer.ToString("dd/MM/yyyy")
+                            </button>
+                            <div class="d-flex justify-content-center gap-3 my-2">
+                                <div>
+                                    <i class="bi bi-person-circle text-warning"></i>
+                                    <span class="text-dark">@item.description</span>
+                                </div>
+                                <div>
+                                    <i class="bi bi-chat-fill text-warning"></i>
+                                    <span class="text-dark">@item.viewNumber Comment</span>
+                                </div>
                             </div>
-                            <div>
-                                <i class="bi bi-chat-fill text-warning"></i>
-                                <span class="text-dark">@item.viewNumber Comment</span>
-                            </div>
+                            <h3>@item.title</h3>
                         </div>
-                        <h3>@item.title</h3>
-                    </div>
+                    </a>
+                    
                 </div>
             }
         </div>

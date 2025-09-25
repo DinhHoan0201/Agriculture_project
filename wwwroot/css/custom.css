@@ -73,7 +73,7 @@ button.search-box {
     pointer-events: none;
 }
 
-/* ========== NEWS CARD ========== */
+/* NEWS CARD */
 .news_cards:hover {
     background-color: rgb(var(--bs-white-rgb));
 }
@@ -90,7 +90,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .circle-icon {
-    width: 50px;
+    width: 30px; 
+    height: 30px;
     aspect-ratio: 1 / 1;
     display: flex;
     justify-content: center;

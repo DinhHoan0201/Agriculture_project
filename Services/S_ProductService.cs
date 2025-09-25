@@ -8,6 +8,7 @@ public interface IS_ProductService
 {
     Task<List<M_ProductModel>> GetAllCachedProductsAsync(int supplierId, int recordNumber); 
     Task<ResponseData<M_ProductDetaiModel>> GetDetailById(int supplierId, int id);
+    Task<ResponseData<List<M_ProductModel>>> GetAllProductsByCategoryAsync(int categoryId, int recordNumber);
 }
 
 public class S_ProductService : IS_ProductService
@@ -21,21 +22,6 @@ public class S_ProductService : IS_ProductService
     {
         _callApi = callApi;
         _cache = cache;
-    }
-    
-    public async Task<ResponseData<List<M_ProductModel>>> GetProductsAsync(int supplierId, int page, int pageSize)
-    {
-        var dict = new Dictionary<string, dynamic>
-        {
-            { "supplierId", supplierId},
-            { "page", page },
-            { "recordNumber", pageSize }
-        };
-
-        return await _callApi.GetResponseDataAsync<List<M_ProductModel>>(
-            "/Product/getListHubProductBySupplierId",
-            dict
-        );
     }
     
     public async Task<List<M_ProductModel>> GetAllCachedProductsAsync(int supplierId, int recordNumber)
@@ -75,5 +61,15 @@ public class S_ProductService : IS_ProductService
         return await _callApi.GetResponseDataAsync<M_ProductDetaiModel>(
             "/Product/getProductById",
             dict);
+    }
+
+    public async Task<ResponseData<List<M_ProductModel>>> GetAllProductsByCategoryAsync(int categoryId, int recordNumber)
+    {
+        var dict = new Dictionary<string, dynamic>
+        {
+            { "categoryId", categoryId },
+            { "recordNumber", recordNumber }
+        };
+        return await _callApi.GetResponseDataAsync<List<M_ProductModel>>("/Product/getListProductRelatedByCategoryId", dict);
     }
 }

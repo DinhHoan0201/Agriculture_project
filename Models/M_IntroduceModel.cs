@@ -6,6 +6,7 @@ public class M_IntroduceModel
 {
     public string title { get; set; }
     public string description { get; set; }
+    public string color { get; set; }
     [JsonProperty ("categoryObj")]
     public CategoryIntroduceObj CategoryIntroduceObj { get; set; }
     [JsonProperty ("imageObj")]  

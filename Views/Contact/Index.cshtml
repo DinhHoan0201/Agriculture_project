@@ -21,27 +21,32 @@
                     </iframe>
                 </a>
             </div>
-
-
-        
+            
             <div class="col-md-6 bg-light p-4 rounded">
                 <h3 class="mb-4">Đóng góp ý kiến</h3>
-                <form>
-                    <div class="row mb-3">
+                <form id="contact_form">
+                    <div class="row mb-2">
                         <div class="col">
-                            <input type="text" class="form-control" placeholder="Tên" required>
+                            <input id="name" type="text" class="form-control" placeholder="Tên" required>
                         </div>
                         <div class="col">
-                            <input type="email" class="form-control" placeholder="Email" required>
+                            <input id="email" type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="col">
+                            <input id="phone" type="text" class="form-control" placeholder="Di động" required>
                         </div>
                     </div>
+                    
                     <div class="mb-3">
-                        <textarea class="form-control" rows="5" placeholder="Tin nhắn" required></textarea>
+                        <textarea id="message" class="form-control" rows="5" placeholder="Tin nhắn" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-success">Gửi tin nhắn</button>
+                    <button  type="submit" class="btn btn-success">Gửi tin nhắn</button>
                 </form>
             </div>
 
         </div>
     </div>
 
+<script>
+    
+</script>
